@@ -15,18 +15,23 @@ import {
 } from "./game";
 import { getDeckMatches, loadMatches, saveDeckMatches, type KeyValueStorage, type MatchStore } from "./storage";
 import { dragRotation, stampOpacity, swipeChoice } from "./swipe";
+import { AVATARS, loadNick, resultTitle, saveNick, type NickStorage } from "./nick";
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
 // Úložiště: když localStorage nejde (soukromý režim), použijeme paměť.
-function getStorage(): KeyValueStorage {
+function getStorage(): KeyValueStorage & NickStorage {
   try {
     const s = window.localStorage;
     s.getItem("x");
     return s;
   } catch {
     const mem = new Map<string, string>();
-    return { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => void mem.set(k, v) };
+    return {
+      getItem: (k) => mem.get(k) ?? null,
+      setItem: (k, v) => void mem.set(k, v),
+      removeItem: (k) => void mem.delete(k),
+    };
   }
 }
 
@@ -60,6 +65,49 @@ function show(name: keyof typeof screens) {
 // ---------- Úvod ----------
 $("#name").textContent = APP.name;
 $("#tagline").textContent = APP.tagline;
+
+// Přezdívka a avatar
+let nick = loadNick(storage);
+let avatar: string = nick?.emoji ?? AVATARS[0];
+const nickInput = $<HTMLInputElement>("#nick-input");
+nickInput.value = nick?.nick ?? "";
+nickInput.addEventListener("input", () => {
+  nick = saveNick(storage, nickInput.value, avatar);
+});
+
+const avatarList = $("#avatar-list");
+const avatarBtns = AVATARS.map((emoji) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "avatar-btn";
+  btn.setAttribute("role", "radio");
+  btn.setAttribute("aria-label", `Avatar ${emoji}`);
+  btn.textContent = emoji;
+  btn.addEventListener("click", () => selectAvatar(emoji, false));
+  btn.addEventListener("keydown", (e) => {
+    const i = AVATARS.indexOf(emoji);
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % AVATARS.length;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + AVATARS.length) % AVATARS.length;
+    if (next < 0) return;
+    e.preventDefault();
+    selectAvatar(AVATARS[next], true);
+  });
+  avatarList.append(btn);
+  return btn;
+});
+
+function selectAvatar(emoji: string, focus: boolean) {
+  avatar = emoji;
+  avatarBtns.forEach((b, i) => {
+    const on = AVATARS[i] === emoji;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  nick = saveNick(storage, nickInput.value, avatar);
+}
+selectAvatar(avatar, false);
 
 function renderHome() {
   const list = $("#deck-list");
@@ -222,6 +270,7 @@ function showResult(d: Deck, ids: string[]) {
   deck = d;
   const cards = cardsByIds(d, ids);
   $("#result-deck").textContent = `${d.emoji} ${d.title}`;
+  $("#result-title").textContent = resultTitle(nick);
   $("#result-summary").textContent = `Máš ${cards.length} ${matchWord(cards.length)} z ${d.cards.length} karet.`;
   const list = $("#match-list");
   list.replaceChildren(
