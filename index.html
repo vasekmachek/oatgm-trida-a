@@ -2,15 +2,66 @@
 <html lang="cs">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Appka, kterou postavila třída</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f2fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14101b" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Swipuj karty s nápady na třídní akce a jídla a najdi svoje matche." />
+    <title>OA Swipe</title>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Ekonomický den · OATGM</p>
-      <h1 id="name">Zatím bez názvu</h1>
-      <p id="tagline"></p>
-    </main>
+    <!-- Úvod: výběr balíčku -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <header class="hero">
+        <p class="eyebrow">Ekonomický den · OATGM</p>
+        <h1 id="home-title" tabindex="-1"><span id="name">OA Swipe</span> <span aria-hidden="true">💘</span></h1>
+        <p id="tagline" class="lead"></p>
+      </header>
+      <h2 class="section-title">Vyber si balíček</h2>
+      <ul id="deck-list" class="deck-list"></ul>
+      <p class="hint">Tip: doprava 💚 = chci, doleva ❌ = nechci.</p>
+    </section>
+
+    <!-- Swipování -->
+    <section id="screen-swipe" class="screen" aria-labelledby="swipe-title" hidden>
+      <header class="topbar">
+        <button id="swipe-back" class="icon-btn" type="button" aria-label="Zpět na balíčky">←</button>
+        <h2 id="swipe-title" tabindex="-1">Balíček</h2>
+        <span id="counter" class="counter" aria-live="polite">1/10</span>
+      </header>
+      <div class="progress" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+
+      <div class="stage">
+        <article id="card" class="card" aria-live="polite">
+          <span class="stamp stamp-like" aria-hidden="true">ANO</span>
+          <span class="stamp stamp-nope" aria-hidden="true">NE</span>
+          <div id="card-emoji" class="card-emoji" aria-hidden="true"></div>
+          <h3 id="card-title" class="card-title"></h3>
+          <p id="card-text" class="card-text"></p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button id="btn-nope" class="round-btn nope" type="button" aria-label="Nechci (šipka doleva)">❌</button>
+        <button id="btn-like" class="round-btn like" type="button" aria-label="Chci (šipka doprava)">💚</button>
+      </div>
+      <p class="hint">Táhni kartu prstem, nebo použij šipky ← →</p>
+    </section>
+
+    <!-- Přehled matchů -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+      <header class="hero small">
+        <p id="result-deck" class="eyebrow"></p>
+        <h2 id="result-title" tabindex="-1">Tvoje matche</h2>
+        <p id="result-summary" class="lead"></p>
+      </header>
+      <ul id="match-list" class="match-list"></ul>
+      <p id="no-matches" class="empty" hidden>Tentokrát nic nezabodovalo 🤷 Zkus to znovu!</p>
+      <div class="result-actions">
+        <button id="btn-again" class="primary-btn" type="button">🔁 Hrát znovu</button>
+        <button id="btn-home" class="secondary-btn" type="button">Zpět na balíčky</button>
+      </div>
+    </section>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
