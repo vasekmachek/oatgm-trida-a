@@ -15,6 +15,7 @@ Studenti obchodní akademie na mobilu, kteří si o přestávce chtějí rychle 
 3. **Tři balíčky karet:** Na začátku si vybereš balíček: Třídní výlet, Jídlo nebo Akce ve škole. V každém je asi 10 připravených karet.
 4. **Přehled matchů:** Po poslední kartě se objeví seznam všeho, co jsi poslal doprava, a tlačítko „Hrát znovu“.
 5. **Uložení v telefonu:** Matche z každého balíčku zůstanou uložené i po zavření prohlížeče.
+6. **Přezdívka:** Na úvodu můžeš zadat nepovinnou přezdívku (max. 20 znaků) a vybrat jedno ze 6 emoji. Přehled se pak jmenuje třeba „Matche hráče 🦊 Kuba“. Ukládá se jen v telefonu pod klíčem „oaswipe-nick“, žádné osobní údaje ani profily.
 
 ## Obrazovky
 
