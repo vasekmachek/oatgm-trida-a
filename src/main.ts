@@ -9,13 +9,13 @@ import {
   progressLabel,
   restartGame,
   startGame,
-  vote,
   type Choice,
   type GameState,
 } from "./game";
 import { getDeckMatches, loadMatches, saveDeckMatches, type KeyValueStorage, type MatchStore } from "./storage";
 import { dragRotation, stampOpacity, swipeChoice } from "./swipe";
 import { AVATARS, loadNick, resultTitle, saveNick, type NickStorage } from "./nick";
+import { MATCH_SHOW_MS, voteWithCelebration, type Celebration } from "./celebrate";
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -193,8 +193,10 @@ function decide(choice: Choice) {
   const dir = choice === "like" ? 1 : -1;
   card.style.setProperty(choice === "like" ? "--like-o" : "--nope-o", "1");
   const finish = () => {
-    game = vote(game!, choice);
+    const res = voteWithCelebration(game!, deck!, choice);
+    game = res.state;
     busy = false;
+    if (res.celebration) showMatchPop(res.celebration);
     renderCard();
   };
   if (reduceMotion) {
@@ -204,6 +206,20 @@ function decide(choice: Choice) {
   card.style.transition = "transform 320ms ease-in, opacity 320ms ease-in";
   card.style.transform = `translateX(${dir * window.innerWidth}px) rotate(${dir * 25}deg)`;
   window.setTimeout(finish, 300);
+}
+
+// Nápis „It's a match!“
+const matchPop = $("#match-pop");
+let matchPopTimer = 0;
+function showMatchPop(c: Celebration) {
+  $("#match-pop-emoji").textContent = c.emoji;
+  $("#match-pop-title").textContent = c.title;
+  $("#match-pop-text").textContent = c.text;
+  window.clearTimeout(matchPopTimer);
+  matchPop.hidden = true;
+  void matchPop.offsetWidth; // restart animace
+  matchPop.hidden = false;
+  matchPopTimer = window.setTimeout(() => (matchPop.hidden = true), MATCH_SHOW_MS);
 }
 
 $("#btn-like").addEventListener("click", () => decide("like"));
