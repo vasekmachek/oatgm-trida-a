@@ -118,6 +118,42 @@ h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); line-height: 1.05; margin: 8px 0 10
 .saved-btn:hover { text-decoration: underline; }
 .hint { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: auto; }
 
+/* ---------- Přezdívka ---------- */
+.nick-box {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.nick-label { font-weight: 700; }
+.nick-opt { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+.nick-input {
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-height: 48px;
+  width: 100%;
+}
+.nick-input:focus-visible { border-color: var(--accent); border-radius: 14px; }
+.avatar-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.avatar-btn {
+  width: 48px; height: 48px;
+  font-size: 1.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface-2);
+  display: grid; place-items: center;
+  transition: transform 120ms ease, border-color 150ms ease;
+}
+.avatar-btn[aria-checked="true"] { border-color: var(--accent); border-width: 3px; transform: scale(1.08); }
+.avatar-btn:focus-visible { border-radius: 50%; }
+
 /* ---------- Swipování ---------- */
 .topbar { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; }
 .topbar h2 { font-size: 1.15rem; text-align: center; }
